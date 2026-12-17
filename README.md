@@ -13,12 +13,12 @@ Open http://localhost:3000
 
 ## Pages and features
 
-- Responsive mega-menu navigation for **Platform** and **Solutions**, inspired by the reference layout.
+- Responsive mega-menu navigation for **Platform**, **Services**, and **Solutions**, styled for BCS.
 - Mouse hover with delayed closing; clickable desktop toggles, accessible Escape and outside-click dismissal.
 - Mobile accordion navigation.
 - Search across capability names and descriptions.
-- Dynamic service category pages (`/platform`, `/solutions`).
-- Dedicated navigable service overview pages (`/platform/[slug]`, `/solutions/[slug]`).
+- Dynamic category pages (`/platform`, `/services`, `/solutions`).
+- Dedicated navigable service overview pages (`/platform/[slug]`, `/services/[slug]`, `/solutions/[slug]`).
 - Tailwind CSS responsive design and Lucide icons.
 
 ## Data notes
@@ -33,3 +33,7 @@ To replace copy with approved BCS service details, edit `src/lib/navigation.ts`.
 npm run typecheck
 npm run build
 ```
+
+## Deploy to Vercel
+
+Import `anshulmalik1008/bcs-security` from GitHub into Vercel. Framework: **Next.js**. Root Directory: **./**. Build command: **npm run build** (automatic). No environment variables are currently required. Verify the GitHub Actions workflow completes before production deployment.
