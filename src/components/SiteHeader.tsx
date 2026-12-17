@@ -3,8 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect,useRef,useState } from "react";
 import { ArrowRight, ChevronDown, Menu, Search, X, ExternalLink } from "lucide-react";
-import { menus, type MenuKey } from "@/lib/navigation";
-const menuKeys:MenuKey[]=["platform","solutions"];
+import { menus, menuKeys, type MenuKey } from "@/lib/navigation";
 export default function SiteHeader(){
  const [active,setActive]=useState<MenuKey|null>(null);
  const [mobile,setMobile]=useState(false);
@@ -23,13 +22,13 @@ export default function SiteHeader(){
  const found=all.filter(x=>(x.title+" "+x.description).toLowerCase().includes(query.toLowerCase())).slice(0,7);
  return <header ref={headerRef} className="relative z-50 bg-white">
   <div className="bg-[#e90812] text-center text-white text-xs sm:text-sm font-semibold py-3 px-4">
-    Building what comes next: people, insights & technology <a className="underline underline-offset-4 ml-2" href="https://budgetreecs.com/" target="_blank" rel="noreferrer">Explore BCS <ArrowRight className="inline h-3.5 w-3.5"/></a>
+    BCS — Making the future work easy for everyone <a className="underline underline-offset-4 ml-2" href="https://budgetreecs.com/" target="_blank" rel="noreferrer">Explore BCS <ArrowRight className="inline h-3.5 w-3.5"/></a>
   </div>
   <div className="hidden lg:flex justify-end gap-4 px-7 py-3 text-xs text-slate-600 border-b border-slate-100">
    <a href="https://budgetreecs.com/" target="_blank" rel="noreferrer">Official website</a><span>|</span><a href="https://budgetreecs.com/" target="_blank" rel="noreferrer">Contact us</a>
   </div>
   <div className="mx-auto flex h-[75px] max-w-[1600px] items-center justify-between px-5 lg:px-7 gap-6">
-   <Link href="/" className="shrink-0 flex items-center gap-2.5" aria-label="BCS home"><span className="logo-mark">B</span><span className="text-2xl font-black tracking-[-.08em] text-[#111]">BCS<span className="text-[#ee1724]">.</span></span></Link>
+   <Link href="/" className="shrink-0 flex items-center gap-2.5" aria-label="BCS home"><span className="logo-mark">B</span><span className="text-2xl font-black tracking-[-.06em] text-[#111]">BCS<span className="text-[#ee1724]">.</span></span></Link>
    <nav aria-label="Primary" className="hidden lg:flex items-stretch h-full gap-1 xl:gap-4">
     {menuKeys.map(key=><button key={key} aria-expanded={active===key} aria-controls="mega-menu" onMouseEnter={()=>openMenu(key)} onClick={()=>setActive(active===key?null:key)} className={`nav-item ${active===key?"nav-active":""}`}>{menus[key].title}<ChevronDown className={`h-4 w-4 transition-transform ${active===key?"rotate-180":""}`}/></button>)}
     <a href="https://budgetreecs.com/" target="_blank" rel="noreferrer" className="nav-item">About BCS</a>
@@ -46,7 +45,7 @@ export default function SiteHeader(){
     <div className="mx-auto max-w-[1480px] bg-white border border-slate-200 rounded-[22px] shadow-mega p-7 xl:p-11">
       <div className="flex justify-between items-start mb-8"><div><Link href={`/${active}`} className="text-2xl font-bold hover:text-flame inline-flex items-center gap-2">{menus[active].title}<ArrowRight className="h-5 w-5 text-flame"/></Link><p className="mt-2 text-sm text-slate-500">{menus[active].subtitle}</p></div><button onClick={()=>setActive(null)} aria-label="Close dropdown" className="p-2 rounded hover:bg-slate-100"><X className="h-5 w-5"/></button></div>
       <div className="grid grid-cols-3 gap-7 xl:gap-12">{menus[active].sections.map(section=><section key={section.heading}><h3 className="text-sm text-slate-500 mb-7">{section.heading}</h3><div className="space-y-6">{section.items.map(item=>{const Icon=item.icon;return <Link key={item.slug} href={`/${active}/${item.slug}`} className="group flex items-start gap-3 rounded-md -m-1 p-1 hover:bg-[#fff5f5] transition-colors"><Icon aria-hidden className="h-7 w-7 shrink-0 text-[#ef2128]" strokeWidth={1.5}/><span><strong className="block text-[15px] text-black group-hover:text-flame mb-1">{item.title}</strong><span className="block text-xs leading-relaxed text-slate-600">{item.description}</span></span></Link>})}</div></section>)}</div>
-      <div className="mt-9 border-t pt-5 text-xs text-slate-500">Explore services inspired by BCS&apos;s public business areas. Individual offerings are subject to confirmation.</div>
+      <div className="mt-9 border-t pt-5 text-xs text-slate-500">Explore BCS capabilities. Contact the company for service scope and availability.</div>
     </div>
    </div>}
   {mobile&&<div className="lg:hidden absolute top-full inset-x-0 max-h-[78vh] overflow-y-auto bg-white border-t shadow-mega p-5"><div className="space-y-2">{menuKeys.map(key=><div key={key}><button onClick={()=>setActive(active===key?null:key)} className="w-full py-3 flex items-center justify-between font-semibold">{menus[key].title}<ChevronDown className={`h-4 w-4 ${active===key?"rotate-180":""}`}/></button>{active===key&&<div className="pl-3 pb-4 space-y-4">{menus[key].sections.map(section=><section key={section.heading}><h3 className="text-xs text-slate-500 my-2 uppercase tracking-wider">{section.heading}</h3>{section.items.map(item=><Link key={item.slug} href={`/${key}/${item.slug}`} className="block py-2.5 text-sm font-medium">{item.title}</Link>)}</section>)}</div>}</div>)}<a className="block py-3 font-semibold" href="https://budgetreecs.com/" target="_blank" rel="noreferrer">Official BCS website <ExternalLink className="inline h-4 w-4"/></a></div></div>}
