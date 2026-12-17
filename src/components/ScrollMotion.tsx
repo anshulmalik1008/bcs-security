@@ -1,6 +1,8 @@
 "use client";
 import {useEffect} from "react";
+import {usePathname} from "next/navigation";
 export default function ScrollMotion(){
+ const pathname=usePathname();
  useEffect(()=>{
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const elements=Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -9,6 +11,6 @@ export default function ScrollMotion(){
   elements.forEach(el=>obs.observe(el));
   document.documentElement.classList.add("bcs-motion-ready");
   return()=>{obs.disconnect();document.documentElement.classList.remove("bcs-motion-ready")}
- },[]);
+ },[pathname]);
  return null;
 }
