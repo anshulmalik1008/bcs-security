@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect,useRef,useState } from "react";
-import { ArrowRight, ChevronDown, Menu, Search, X, ExternalLink } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Search, X, ArrowUpRight } from "lucide-react";
 import { menus, menuKeys, type MenuKey } from "@/lib/navigation";
 export default function SiteHeader(){
  const [active,setActive]=useState<MenuKey|null>(null);
@@ -25,7 +25,7 @@ export default function SiteHeader(){
     BCS CYBERSECURITY  •  Security built for a connected world <a className="underline underline-offset-4 ml-2" href="/contact" >Talk to BCS <ArrowRight className="inline h-3.5 w-3.5"/></a>
   </div>
   <div className="hidden lg:flex justify-end gap-4 px-7 py-3 text-xs text-slate-600 border-b border-slate-100">
-   <a href="/contact" >About BCS</a><span>|</span><a href="/contact" >Contact us</a>
+   <a href="/about">About BCS</a><span>|</span><a href="/contact" >Contact us</a>
   </div>
   <div className="mx-auto flex h-[75px] max-w-[1600px] items-center justify-between px-5 lg:px-7 gap-6">
    <Link href="/" className="shrink-0 flex items-center gap-2.5" aria-label="BCS home"><span className="logo-mark">B</span><span className="text-2xl font-black tracking-[-.06em] text-[#111]">BCS<span className="text-[#0878bc]">.</span></span></Link>
