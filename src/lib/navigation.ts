@@ -1,12 +1,12 @@
 import type { LucideIcon } from "lucide-react";
 import { ShieldCheck, Cloud, BrainCircuit, ScanEye, GlobeLock, DatabaseZap, Bot, Network, SearchCheck, Radar, Settings2, RadioTower, UsersRound, BriefcaseBusiness, Handshake, WalletCards, ChartNoAxesCombined, CodeXml, Database, ClipboardCheck, Calculator, Landmark, UserRoundSearch, Building2, FileCheck, Workflow, MonitorCog, HandCoins, UserCheck, ChartColumnIncreasing, BadgeCheck, Laptop } from "lucide-react";
 
-export type MenuItem = { title: string; description: string; slug: string; icon: LucideIcon; officialUrl?: string };
+export type MenuItem = { title: string; description: string; slug: string; icon: LucideIcon };
 export type MenuSection = { heading: string; items: MenuItem[] };
 export type MenuKey = "platform" | "services" | "solutions";
 export const menuKeys: MenuKey[] = ["platform", "services", "solutions"];
 export const menus: Record<MenuKey,{title:string;subtitle:string;sections:MenuSection[]}> = {
- platform: { title:"Platform",subtitle:"Explore the proposed cybersecurity capability catalog for BCS. Feature availability requires confirmation.",sections:[
+ platform: { title:"Platform",subtitle:"A unified view of modern cybersecurity, from endpoint and identity to cloud, data and security operations.",sections:[
   {heading:"Cross-Domain Protection",items:[
    {title:"Endpoint Security",description:"Protect devices with endpoint monitoring, prevention and response.",slug:"endpoint-security",icon:MonitorCog},
    {title:"Next-Gen Identity Security",description:"Identify risky access and protect human and machine identities.",slug:"identity-security",icon:UserCheck},
@@ -34,25 +34,25 @@ export const menus: Record<MenuKey,{title:string;subtitle:string;sections:MenuSe
  ]},
  services:{title:"Services",subtitle:"Explore the services presented by Budgetree Corporate Services.",sections:[
   {heading:"Workforce Services",items:[
-   {title:"Recruitment Solutions",description:"Specialist support in finding talent and growing your team.",slug:"recruitment-solutions",icon:UserRoundSearch,officialUrl:"https://budgetreecs.com/staffing/"},
-   {title:"Staffing Services",description:"Workforce sourcing and staffing capabilities for businesses.",slug:"staffing-services",icon:UsersRound,officialUrl:"https://budgetreecs.com/staffing/"},
+   {title:"Recruitment Solutions",description:"Specialist support in finding talent and growing your team.",slug:"recruitment-solutions",icon:UserRoundSearch},
+   {title:"Staffing Services",description:"Workforce sourcing and staffing capabilities for businesses.",slug:"staffing-services",icon:UsersRound},
    {title:"Payroll Solutions",description:"Dedicated end-to-end payroll services.",slug:"payroll-solutions",icon:WalletCards},
   ]},
   {heading:"Technology Services",items:[
-   {title:"Data Analytics",description:"Find insights in your data and make better decisions.",slug:"data-analytics",icon:ChartColumnIncreasing,officialUrl:"https://budgetreecs.com/data-analytics/"},
-   {title:"BI & Data Analyst",description:"Business intelligence and data-analyst expertise.",slug:"bi-data-analyst",icon:Database,officialUrl:"https://budgetreecs.com/data-analytics/"},
-   {title:"Software Development",description:"Software development services for business requirements.",slug:"software-development",icon:Laptop,officialUrl:"https://budgetreecs.com/software-development/"},
+   {title:"Data Analytics",description:"Find insights in your data and make better decisions.",slug:"data-analytics",icon:ChartColumnIncreasing},
+   {title:"BI & Data Analyst",description:"Business intelligence and data-analyst expertise.",slug:"bi-data-analyst",icon:Database},
+   {title:"Software Development",description:"Software development services for business requirements.",slug:"software-development",icon:Laptop},
   ]},
   {heading:"Consulting & Finance",items:[
-   {title:"Consultancy",description:"Guidance, capabilities and expertise to move ahead.",slug:"consultancy",icon:BriefcaseBusiness,officialUrl:"https://budgetreecs.com/consultancy/"},
+   {title:"Consultancy",description:"Guidance, capabilities and expertise to move ahead.",slug:"consultancy",icon:BriefcaseBusiness},
    {title:"Taxation & Finance",description:"Business-focused taxation and finance consultation.",slug:"taxation-finance",icon:HandCoins},
   ]}
  ]},
  solutions:{title:"Solutions",subtitle:"Focused solutions for recruitment, intelligence and business needs.",sections:[
   {heading:"Recruitment Solutions",items:[
-   {title:"Permanent Recruitment",description:"Support for finding long-term employees.",slug:"permanent-recruitment",icon:UserCheck,officialUrl:"https://budgetreecs.com/staffing/"},
-   {title:"Temporary Recruitment",description:"Flexible talent solutions for evolving demands.",slug:"temporary-recruitment",icon:UsersRound,officialUrl:"https://budgetreecs.com/staffing/"},
-   {title:"Recruitment Process Outsourcing (RPO)",description:"Recruitment process support from external specialists.",slug:"recruitment-process-outsourcing",icon:Workflow,officialUrl:"https://budgetreecs.com/staffing/"},
+   {title:"Permanent Recruitment",description:"Support for finding long-term employees.",slug:"permanent-recruitment",icon:UserCheck},
+   {title:"Temporary Recruitment",description:"Flexible talent solutions for evolving demands.",slug:"temporary-recruitment",icon:UsersRound},
+   {title:"Recruitment Process Outsourcing (RPO)",description:"Recruitment process support from external specialists.",slug:"recruitment-process-outsourcing",icon:Workflow},
   ]},
   {heading:"Financial Solutions",items:[
    {title:"Tax Consultation",description:"Tax expertise for relevant business needs.",slug:"tax-consultation",icon:Landmark},
@@ -60,9 +60,9 @@ export const menus: Record<MenuKey,{title:string;subtitle:string;sections:MenuSe
    {title:"Payroll Solutions",description:"Reduce administrative complexity across payroll operations.",slug:"payroll-solutions",icon:BadgeCheck},
   ]},
   {heading:"Technology Solutions",items:[
-   {title:"Business Intelligence",description:"Turn information into decision-ready business insight.",slug:"business-intelligence",icon:ChartNoAxesCombined,officialUrl:"https://budgetreecs.com/data-analytics/"},
-   {title:"Data Analytics",description:"Analyze data for trends, patterns and opportunity.",slug:"data-analytics",icon:Database,officialUrl:"https://budgetreecs.com/data-analytics/"},
-   {title:"Software Development",description:"Explore software solutions for operational challenges.",slug:"software-development",icon:MonitorCog,officialUrl:"https://budgetreecs.com/software-development/"},
+   {title:"Business Intelligence",description:"Turn information into decision-ready business insight.",slug:"business-intelligence",icon:ChartNoAxesCombined},
+   {title:"Data Analytics",description:"Analyze data for trends, patterns and opportunity.",slug:"data-analytics",icon:Database},
+   {title:"Software Development",description:"Explore software solutions for operational challenges.",slug:"software-development",icon:MonitorCog},
   ]}
  ]}
 };
