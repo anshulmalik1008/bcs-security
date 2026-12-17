@@ -1,54 +1,60 @@
 import type { LucideIcon } from "lucide-react";
-import { UsersRound, BriefcaseBusiness, Handshake, WalletCards, ChartNoAxesCombined, Layers, CodeXml, Database, ShieldCheck, ClipboardCheck, Calculator, Landmark, UserRoundSearch, Building2, FileCheck, Network, Cpu, Workflow, CloudCog } from "lucide-react";
-export type MenuItem = { title: string; description: string; slug: string; icon: LucideIcon; };
-export type MenuSection = { heading: string; items: MenuItem[]; };
-export type MenuKey = "platform" | "solutions";
+import { UsersRound, BriefcaseBusiness, Handshake, WalletCards, ChartNoAxesCombined, CodeXml, Database, ClipboardCheck, Calculator, Landmark, UserRoundSearch, Building2, FileCheck, Workflow, MonitorCog, HandCoins, UserCheck, ChartColumnIncreasing, BadgeCheck, Laptop } from "lucide-react";
+
+export type MenuItem = { title: string; description: string; slug: string; icon: LucideIcon; officialUrl?: string };
+export type MenuSection = { heading: string; items: MenuItem[] };
+export type MenuKey = "platform" | "services" | "solutions";
+export const menuKeys: MenuKey[] = ["platform", "services", "solutions"];
 export const menus: Record<MenuKey,{title:string;subtitle:string;sections:MenuSection[]}> = {
- platform: { title: "Platform", subtitle: "Capabilities that help businesses move forward.", sections: [
-  {heading:"People & Workforce",items:[
-   {title:"Staffing Services",description:"Flexible workforce support to help you source and manage talent.",slug:"staffing-services",icon:UsersRound},
-   {title:"Recruitment Solutions",description:"Specialist recruitment expertise for growing organizations.",slug:"recruitment-solutions",icon:UserRoundSearch},
-   {title:"Payroll Solutions",description:"End-to-end payroll services with dedicated operational support.",slug:"payroll-solutions",icon:WalletCards},
-   {title:"Workforce Consulting",description:"Better workforce strategy from attraction to retention.",slug:"workforce-consulting",icon:BriefcaseBusiness},
+ platform: { title:"Platform",subtitle:"One connected view of the people, business and technology capabilities at BCS.",sections:[
+  {heading:"People & Talent",items:[
+   {title:"Workforce Management",description:"Supporting businesses throughout the talent lifecycle.",slug:"workforce-management",icon:UsersRound,officialUrl:"https://budgetreecs.com/staffing/"},
+   {title:"Recruitment & Staffing",description:"Access flexible talent sourcing and staffing support.",slug:"recruitment-staffing",icon:UserRoundSearch,officialUrl:"https://budgetreecs.com/staffing/"},
+   {title:"Payroll Management",description:"Practical, end-to-end payrolling support.",slug:"payroll-management",icon:WalletCards},
   ]},
-  {heading:"Technology & Intelligence",items:[
-   {title:"Software Development",description:"Custom software development built for business needs.",slug:"software-development",icon:CodeXml},
-   {title:"Data Analytics",description:"Turn complex information into actionable insight.",slug:"data-analytics",icon:ChartNoAxesCombined},
-   {title:"Business Intelligence",description:"Data-driven reporting and smarter decisions.",slug:"business-intelligence",icon:Database},
-   {title:"Technology Consulting",description:"Connect expertise, capabilities and technology.",slug:"technology-consulting",icon:Cpu},
+  {heading:"Data & Technology",items:[
+   {title:"Data Analytics",description:"Understand business data and reveal actionable insights.",slug:"data-analytics",icon:ChartNoAxesCombined,officialUrl:"https://budgetreecs.com/data-analytics/"},
+   {title:"Business Intelligence",description:"Use data to support informed business decisions.",slug:"business-intelligence",icon:Database,officialUrl:"https://budgetreecs.com/data-analytics/"},
+   {title:"Software Development",description:"Explore digital solutions tailored to business needs.",slug:"software-development",icon:CodeXml,officialUrl:"https://budgetreecs.com/software-development/"},
   ]},
-  {heading:"Finance & Advisory",items:[
-   {title:"Taxation & Finance",description:"Financial expertise and taxation consultation.",slug:"taxation-finance",icon:Calculator},
-   {title:"Audit & Compliance",description:"Practical audit and compliance support.",slug:"audit-compliance",icon:ClipboardCheck},
-   {title:"Business Consultancy",description:"Guidance to navigate business challenges.",slug:"business-consultancy",icon:Handshake},
-   {title:"Business Operations",description:"Integrated support that helps teams work efficiently.",slug:"business-operations",icon:Layers}
+  {heading:"Business Operations",items:[
+   {title:"Consultancy",description:"Get expert guidance on challenges and new initiatives.",slug:"consultancy",icon:Handshake,officialUrl:"https://budgetreecs.com/consultancy/"},
+   {title:"Finance & Taxation",description:"Connect with finance and taxation expertise.",slug:"finance-taxation",icon:Calculator},
+   {title:"Audit & Compliance",description:"Discover support for audit and compliance processes.",slug:"audit-compliance",icon:ClipboardCheck},
   ]}
  ]},
- solutions:{title:"Solutions",subtitle:"Business-focused services across your most important priorities.",sections:[
-  {heading:"Talent Solutions",items:[
-   {title:"Permanent Recruitment",description:"Find long-term talent for strategic roles.",slug:"permanent-recruitment",icon:UserRoundSearch},
-   {title:"Temporary Recruitment",description:"Flexible hiring for evolving workforce requirements.",slug:"temporary-recruitment",icon:UsersRound},
-   {title:"Recruitment Process Outsourcing",description:"RPO support across the recruitment lifecycle.",slug:"recruitment-process-outsourcing",icon:Workflow},
-   {title:"Payroll Outsourcing",description:"Simplify payroll administration for your workforce.",slug:"payroll-outsourcing",icon:WalletCards}
+ services:{title:"Services",subtitle:"Explore the services presented by Budgetree Corporate Services.",sections:[
+  {heading:"Workforce Services",items:[
+   {title:"Recruitment Solutions",description:"Specialist support in finding talent and growing your team.",slug:"recruitment-solutions",icon:UserRoundSearch,officialUrl:"https://budgetreecs.com/staffing/"},
+   {title:"Staffing Services",description:"Workforce sourcing and staffing capabilities for businesses.",slug:"staffing-services",icon:UsersRound,officialUrl:"https://budgetreecs.com/staffing/"},
+   {title:"Payroll Solutions",description:"Dedicated end-to-end payroll services.",slug:"payroll-solutions",icon:WalletCards},
   ]},
-  {heading:"Business Solutions",items:[
-   {title:"Business Intelligence",description:"Make informed decisions with relevant insight.",slug:"business-intelligence",icon:ChartNoAxesCombined},
-   {title:"Tax Consultation",description:"Tax-focused guidance for businesses.",slug:"tax-consultation",icon:Landmark},
-   {title:"Audit & Compliance Support",description:"Support for audit and compliance activities.",slug:"audit-compliance-support",icon:FileCheck},
-   {title:"Business Consulting",description:"Move from operational challenges to clear plans.",slug:"business-consulting",icon:Building2}
+  {heading:"Technology Services",items:[
+   {title:"Data Analytics",description:"Find insights in your data and make better decisions.",slug:"data-analytics",icon:ChartColumnIncreasing,officialUrl:"https://budgetreecs.com/data-analytics/"},
+   {title:"BI & Data Analyst",description:"Business intelligence and data-analyst expertise.",slug:"bi-data-analyst",icon:Database,officialUrl:"https://budgetreecs.com/data-analytics/"},
+   {title:"Software Development",description:"Software development services for business requirements.",slug:"software-development",icon:Laptop,officialUrl:"https://budgetreecs.com/software-development/"},
+  ]},
+  {heading:"Consulting & Finance",items:[
+   {title:"Consultancy",description:"Guidance, capabilities and expertise to move ahead.",slug:"consultancy",icon:BriefcaseBusiness,officialUrl:"https://budgetreecs.com/consultancy/"},
+   {title:"Taxation & Finance",description:"Business-focused taxation and finance consultation.",slug:"taxation-finance",icon:HandCoins},
+  ]}
+ ]},
+ solutions:{title:"Solutions",subtitle:"Focused solutions for recruitment, intelligence and business needs.",sections:[
+  {heading:"Recruitment Solutions",items:[
+   {title:"Permanent Recruitment",description:"Support for finding long-term employees.",slug:"permanent-recruitment",icon:UserCheck,officialUrl:"https://budgetreecs.com/staffing/"},
+   {title:"Temporary Recruitment",description:"Flexible talent solutions for evolving demands.",slug:"temporary-recruitment",icon:UsersRound,officialUrl:"https://budgetreecs.com/staffing/"},
+   {title:"Recruitment Process Outsourcing (RPO)",description:"Recruitment process support from external specialists.",slug:"recruitment-process-outsourcing",icon:Workflow,officialUrl:"https://budgetreecs.com/staffing/"},
+  ]},
+  {heading:"Financial Solutions",items:[
+   {title:"Tax Consultation",description:"Tax expertise for relevant business needs.",slug:"tax-consultation",icon:Landmark},
+   {title:"Audit & Compliance Support",description:"Support for business audit and compliance activities.",slug:"audit-compliance-support",icon:FileCheck},
+   {title:"Payroll Solutions",description:"Reduce administrative complexity across payroll operations.",slug:"payroll-solutions",icon:BadgeCheck},
   ]},
   {heading:"Technology Solutions",items:[
-   {title:"Software Development",description:"Build adaptable digital business solutions.",slug:"software-development",icon:CodeXml},
-   {title:"Data Analytics",description:"Find useful signals in business information.",slug:"data-analytics",icon:Database},
-   {title:"Technology Integration",description:"Bring people, processes and systems together.",slug:"technology-integration",icon:Network},
-   {title:"Digital Transformation",description:"Explore technology-enabled process improvement.",slug:"digital-transformation",icon:CloudCog}
+   {title:"Business Intelligence",description:"Turn information into decision-ready business insight.",slug:"business-intelligence",icon:ChartNoAxesCombined,officialUrl:"https://budgetreecs.com/data-analytics/"},
+   {title:"Data Analytics",description:"Analyze data for trends, patterns and opportunity.",slug:"data-analytics",icon:Database,officialUrl:"https://budgetreecs.com/data-analytics/"},
+   {title:"Software Development",description:"Explore software solutions for operational challenges.",slug:"software-development",icon:MonitorCog,officialUrl:"https://budgetreecs.com/software-development/"},
   ]}
  ]}
 };
-export const findItem = (slug:string): {item:MenuItem;group:MenuKey}|undefined => {
- for(const group of ["platform","solutions"] as const) for(const section of menus[group].sections){
-  const item=section.items.find(item=>item.slug===slug);
-  if(item)return {item,group};
- }
- return undefined;
-};
+export function getMenuItem(group:MenuKey,slug:string){return menus[group].sections.flatMap(section=>section.items).find(item=>item.slug===slug)}
