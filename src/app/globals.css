@@ -2,14 +2,14 @@
 :root{color-scheme:light}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:white;color:#15191f;-webkit-font-smoothing:antialiased}a,button{-webkit-tap-highlight-color:transparent}button{cursor:pointer}
 @layer components{
 .nav-item{@apply relative inline-flex items-center justify-center gap-2 px-2 xl:px-3 text-[15px] font-medium text-[#181818] transition-colors hover:text-flame}
-.nav-item:after{content:"";@apply absolute bottom-0 left-0 right-0 h-[3px] scale-x-0 bg-gradient-to-r from-red-600 to-indigo-600 transition-transform}
+.nav-item:after{content:"";@apply absolute bottom-0 left-0 right-0 h-[3px] scale-x-0 bg-gradient-to-r from-sky-600 to-blue-900 transition-transform}
 .nav-active{@apply text-flame}.nav-active:after{@apply scale-x-100}
-.logo-mark{@apply inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#ea1119] text-2xl font-black italic text-white;transform:skew(-9deg)}
-.primary-cta{@apply inline-flex items-center justify-center gap-2 rounded-md bg-[#ed0712] px-6 py-3.5 font-bold text-white transition hover:bg-red-700}
-.secondary-cta{@apply inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-6 py-3.5 font-bold transition hover:border-red-600 hover:text-red-600}
+.logo-mark{@apply inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1368a8] text-2xl font-black italic text-white;transform:skew(-9deg)}
+.primary-cta{@apply inline-flex items-center justify-center gap-2 rounded-md bg-[#1368a8] px-6 py-3.5 font-bold text-white transition hover:bg-[#0c497a]}
+.secondary-cta{@apply inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-6 py-3.5 font-bold transition hover:border-sky-600 hover:text-sky-700}
 .eyebrow{@apply text-xs font-extrabold uppercase tracking-[.25em] text-flame}
 .section-heading{@apply mt-3 text-4xl font-black tracking-tight md:text-5xl}
 }
-.gradient-text{background:linear-gradient(95deg,#e70815,#eb6772,#1a36cd);background-clip:text;-webkit-background-clip:text;color:transparent}
+.gradient-text{background:linear-gradient(95deg,#0a75ae,#1c9bc7,#172e6d);background-clip:text;-webkit-background-clip:text;color:transparent}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
