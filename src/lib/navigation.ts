@@ -1,26 +1,35 @@
 import type { LucideIcon } from "lucide-react";
-import { UsersRound, BriefcaseBusiness, Handshake, WalletCards, ChartNoAxesCombined, CodeXml, Database, ClipboardCheck, Calculator, Landmark, UserRoundSearch, Building2, FileCheck, Workflow, MonitorCog, HandCoins, UserCheck, ChartColumnIncreasing, BadgeCheck, Laptop } from "lucide-react";
+import { ShieldCheck, Cloud, BrainCircuit, ScanEye, GlobeLock, DatabaseZap, Bot, Network, SearchCheck, Radar, Settings2, RadioTower, UsersRound, BriefcaseBusiness, Handshake, WalletCards, ChartNoAxesCombined, CodeXml, Database, ClipboardCheck, Calculator, Landmark, UserRoundSearch, Building2, FileCheck, Workflow, MonitorCog, HandCoins, UserCheck, ChartColumnIncreasing, BadgeCheck, Laptop } from "lucide-react";
 
 export type MenuItem = { title: string; description: string; slug: string; icon: LucideIcon; officialUrl?: string };
 export type MenuSection = { heading: string; items: MenuItem[] };
 export type MenuKey = "platform" | "services" | "solutions";
 export const menuKeys: MenuKey[] = ["platform", "services", "solutions"];
 export const menus: Record<MenuKey,{title:string;subtitle:string;sections:MenuSection[]}> = {
- platform: { title:"Platform",subtitle:"One connected view of the people, business and technology capabilities at BCS.",sections:[
-  {heading:"People & Talent",items:[
-   {title:"Workforce Management",description:"Supporting businesses throughout the talent lifecycle.",slug:"workforce-management",icon:UsersRound,officialUrl:"https://budgetreecs.com/staffing/"},
-   {title:"Recruitment & Staffing",description:"Access flexible talent sourcing and staffing support.",slug:"recruitment-staffing",icon:UserRoundSearch,officialUrl:"https://budgetreecs.com/staffing/"},
-   {title:"Payroll Management",description:"Practical, end-to-end payrolling support.",slug:"payroll-management",icon:WalletCards},
+ platform: { title:"Platform",subtitle:"Explore the proposed cybersecurity capability catalog for BCS. Feature availability requires confirmation.",sections:[
+  {heading:"Cross-Domain Protection",items:[
+   {title:"Endpoint Security",description:"Protect devices with endpoint monitoring, prevention and response.",slug:"endpoint-security",icon:MonitorCog},
+   {title:"Next-Gen Identity Security",description:"Identify risky access and protect human and machine identities.",slug:"identity-security",icon:UserCheck},
+   {title:"Cloud Security",description:"Assess cloud environments, workloads and configurations for threats.",slug:"cloud-security",icon:ShieldCheck},
+   {title:"SaaS Security",description:"Discover SaaS applications, permissions and risky configurations.",slug:"saas-security",icon:Cloud},
   ]},
-  {heading:"Data & Technology",items:[
-   {title:"Data Analytics",description:"Understand business data and reveal actionable insights.",slug:"data-analytics",icon:ChartNoAxesCombined,officialUrl:"https://budgetreecs.com/data-analytics/"},
-   {title:"Business Intelligence",description:"Use data to support informed business decisions.",slug:"business-intelligence",icon:Database,officialUrl:"https://budgetreecs.com/data-analytics/"},
-   {title:"Software Development",description:"Explore digital solutions tailored to business needs.",slug:"software-development",icon:CodeXml,officialUrl:"https://budgetreecs.com/software-development/"},
+  {heading:"AI & Data Security",items:[
+   {title:"AI Detection & Response",description:"Identify suspicious activity involving AI applications and services.",slug:"ai-detection-response",icon:BrainCircuit},
+   {title:"AI Observability",description:"Monitor AI behavior, access patterns and operational risks.",slug:"ai-observability",icon:ScanEye},
+   {title:"Secure Enterprise Browser",description:"Improve browser-level visibility and data protection.",slug:"secure-enterprise-browser",icon:GlobeLock},
+   {title:"Data Security",description:"Classify sensitive information and monitor potential data exposure.",slug:"data-security",icon:DatabaseZap},
   ]},
-  {heading:"Business Operations",items:[
-   {title:"Consultancy",description:"Get expert guidance on challenges and new initiatives.",slug:"consultancy",icon:Handshake,officialUrl:"https://budgetreecs.com/consultancy/"},
-   {title:"Finance & Taxation",description:"Connect with finance and taxation expertise.",slug:"finance-taxation",icon:Calculator},
-   {title:"Audit & Compliance",description:"Discover support for audit and compliance processes.",slug:"audit-compliance",icon:ClipboardCheck},
+  {heading:"Security Operations",items:[
+   {title:"Next-Gen SIEM",description:"Centralize event data, detection and security investigations.",slug:"next-gen-siem",icon:ChartNoAxesCombined},
+   {title:"Security Orchestration (SOAR)",description:"Coordinate workflows and automate common response actions.",slug:"security-orchestration-soar",icon:Workflow},
+   {title:"AI Security Assistant",description:"Explore AI-assisted investigation and analyst workflows.",slug:"ai-security-assistant",icon:Bot},
+   {title:"Security Data Pipeline",description:"Collect and route security telemetry across systems.",slug:"security-data-pipeline",icon:Network},
+  ]},
+  {heading:"Threat & Exposure Management",items:[
+   {title:"Threat Intelligence & Hunting",description:"Research threats and investigate suspicious activity.",slug:"threat-intelligence-hunting",icon:SearchCheck},
+   {title:"Exposure Management",description:"Prioritize vulnerabilities, misconfigurations and security risks.",slug:"exposure-management",icon:Radar},
+   {title:"IT Automation",description:"Streamline routine IT and security operations.",slug:"it-automation",icon:Settings2},
+   {title:"Industrial & IoT Security",description:"Improve visibility into connected and industrial environments.",slug:"industrial-iot-security",icon:RadioTower},
   ]}
  ]},
  services:{title:"Services",subtitle:"Explore the services presented by Budgetree Corporate Services.",sections:[
