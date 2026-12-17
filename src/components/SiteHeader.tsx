@@ -4,6 +4,7 @@ import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState} from "react";
 import {ArrowRight,ChevronDown,Menu,Search,X,CalendarDays} from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
+import ThemeToggle from "@/components/ThemeToggle";
 import {menus,menuKeys,type MenuKey} from "@/lib/navigation";
 export default function SiteHeader(){
  const [active,setActive]=useState<MenuKey|null>(null),[mobile,setMobile]=useState(false),[search,setSearch]=useState(false),[query,setQuery]=useState("");
@@ -26,6 +27,7 @@ export default function SiteHeader(){
     <Link href="/about" className="nav-item">About</Link><Link href="/resources" className="nav-item">Resources</Link><Link href="/contact" className="nav-item">Contact</Link>
    </nav>
    <div className="flex items-center gap-2 lg:gap-4 shrink-0">
+    <ThemeToggle/>
     <button type="button" aria-label="Search BCS capabilities" onClick={()=>{setSearch(!search);setActive(null)}} className="rounded-full p-2.5 hover:bg-green-50 hover:text-green-700"><Search className="h-5 w-5"/></button>
     <Link href="/demo" className="hidden sm:inline-flex items-center gap-2 bg-[#168342] hover:bg-[#106631] text-white rounded-lg px-4 lg:px-5 py-3 text-sm font-bold transition-colors"><CalendarDays className="w-4 h-4"/> Book a demo</Link>
     <button type="button" onClick={()=>{setMobile(!mobile);setActive(null)}} className="lg:hidden rounded-lg p-2.5 hover:bg-green-50" aria-label={mobile?"Close navigation":"Open navigation"}>{mobile?<X/>:<Menu/>}</button>
