@@ -82,3 +82,19 @@ html[data-theme="dark"] .bcs-floating-glass,html[data-theme="dark"] .bcs-floatin
  .bcs-motion-ready [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
  .bcs-tilt-card,.bcs-parallax-photo>div:first-child{transition:none!important;filter:none!important}
 }
+
+/* Consistent dark-mode text and contrast on branded hero and content cards. */
+html[data-theme="dark"] .bcs-hero-heading{color:#f3fff5!important}
+html[data-theme="dark"] .bcs-hero-section{background:#08140e!important}
+html[data-theme="dark"] .text-\[\#12713a\]{color:#a0f3ba!important}
+html[data-theme="dark"] .bg-\[\#f4faf5\],html[data-theme="dark"] .bg-\[\#edf9f0\],html[data-theme="dark"] .bg-\[\#f5fbf6\]{background-color:#102118!important}
+html[data-theme="dark"] .bcs-showcase .text-white,html[data-theme="dark"] .bcs-showcase .text-white\/85{color:#fff!important}
+html[data-theme="dark"] .bcs-showcase .bcs-slide-arrow{background:rgba(5,35,19,.55)}
+html[data-theme="dark"] .bcs-tilt-card{border-color:#224a32}
+html[data-theme="dark"] .bcs-tilt-card:hover{box-shadow:0 22px 60px rgba(0,0,0,.32)}
+html[data-theme="dark"] .bg-white\/80{background:rgba(14,38,23,.88)!important}
+html[data-theme="dark"] .bg-white\/95{background:rgba(14,38,23,.95)!important}
+html[data-theme="dark"] .bg-white\/90{background:rgba(14,38,23,.9)!important}
+html[data-theme="dark"] .text-black{color:#f3fff5!important}
+html[data-theme="dark"] .text-\[\#181818\]{color:#ecfaef!important}
+html[data-theme="dark"] .text-\[\#15191f\]{color:#ecfaef!important}
