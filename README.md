@@ -1,39 +1,45 @@
-# BCS — Responsive Corporate Website
+# BCS — Cybersecurity & Business Technology Website
 
-Next.js App Router + React + strict TypeScript + Tailwind CSS.
+Next.js App Router + React + TypeScript + Tailwind CSS.
 
-## Start
+## Local setup
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000
+Open http://localhost:3000.
 
-## Pages and features
+## Pages
 
-- Responsive mega-menu navigation for **Platform**, **Services**, and **Solutions**, styled for BCS.
-- Mouse hover with delayed closing; clickable desktop toggles, accessible Escape and outside-click dismissal.
-- Mobile accordion navigation.
-- Search across capability names and descriptions.
-- Dynamic category pages (`/platform`, `/services`, `/solutions`).
-- Dedicated navigable service overview pages (`/platform/[slug]`, `/services/[slug]`, `/solutions/[slug]`).
-- Tailwind CSS responsive design and Lucide icons.
+- `/`: Original BCS cybersecurity homepage.
+- `/platform`: Endpoint, identity, cloud, SaaS, AI, SIEM, SOAR, exposure, threat intelligence, data security and additional capability categories.
+- `/services`: Business and technology service catalogue.
+- `/solutions`: Business solutions catalogue.
+- `/[group]/[slug]`: Rich, internal detail pages with capabilities, benefits and approach.
+- `/about`, `/resources`, `/contact`: Dedicated internal pages.
+- Fully responsive desktop mega navigation, mobile accordion and internal search.
+- Contact inquiry currently supports copying a formatted message. No CRM/email backend is configured; copying does not send a message.
 
-## Data notes
+## Navigation policy
 
-The source site is https://budgetreecs.com/. It describes business services including recruitment, staffing, payroll, software development, data analytics, BI, finance/tax and consulting. Menu labels, grouping and short summaries were editorially adapted as a **proposed website information architecture**, not as verified product claims. This is **not** an endorsement by CrowdStrike and does not claim cybersecurity-specific offerings BCS has not verified.
+All website navigation is **internal**. There are no external redirects to the company's future domain. Domain mapping should be configured **later in Vercel**, without changing site navigation.
 
-To replace copy with approved BCS service details, edit `src/lib/navigation.ts`. Replace placeholder "BCS" logo with the company's own licensed logo.
+Security category descriptions are original BCS-facing informational content informed by common industry product categories, not reproduced vendor marketing copy. Vendor-owned technology, performance figures and integration availability are not claimed. Confirm actual BCS offerings before production marketing use.
 
-## Build
+## Validation
 
 ```bash
 npm run typecheck
 npm run build
 ```
 
-## Deploy to Vercel
+## Vercel
 
-Import `anshulmalik1008/bcs-security` from GitHub into Vercel. Framework: **Next.js**. Root Directory: **./**. Build command: **npm run build** (automatic). No environment variables are currently required. Verify the GitHub Actions workflow completes before production deployment.
+1. Import the GitHub repository `anshulmalik1008/bcs-security`.
+2. Choose Next.js; Root Directory `./`.
+3. Use `npm run build`.
+4. No environment variables are currently required.
+5. Configure your production domain separately when ready.
+
